@@ -3,20 +3,30 @@
 // versions), searchable by a person's own words. Node only (reads the files).
 import { readdirSync, readFileSync } from 'node:fs';
 import { CANNOT, HOW } from './guide.mjs';
+import { BUNDLED_EXAMPLES, BUNDLED_IDEAS_FILE } from './examples-data.mjs';
 
 // The options of a call made without any: read-only, and typed so the generated declarations take any option.
 const NO_OPTIONS = Object.freeze(/** @type {Record<string, any>} */ ({}));
 
 const DIR = new URL('../../examples/', import.meta.url);
-const IDEAS_FILE = JSON.parse(readFileSync(new URL('ideas.json', DIR), 'utf8'));
+let IDEAS_FILE = BUNDLED_IDEAS_FILE;
+try {
+  IDEAS_FILE = JSON.parse(readFileSync(new URL('ideas.json', DIR), 'utf8'));
+} catch {
+  // Edge runtimes (e.g. Cloudflare Workers) have no filesystem; use the bundled copy.
+}
 const IDEAS = IDEAS_FILE.ideas;
 
 /** Every worked example: { name, spec }. */
 export function examples() {
-  return readdirSync(DIR)
-    .filter(f => f.endsWith('.json') && f !== 'ideas.json')
-    .sort()
-    .map(f => ({ name: f.replace(/\.json$/, ''), spec: JSON.parse(readFileSync(new URL(f, DIR), 'utf8')) }));
+  try {
+    return readdirSync(DIR)
+      .filter(f => f.endsWith('.json') && f !== 'ideas.json')
+      .sort()
+      .map(f => ({ name: f.replace(/\.json$/, ''), spec: JSON.parse(readFileSync(new URL(f, DIR), 'utf8')) }));
+  } catch {
+    return BUNDLED_EXAMPLES;
+  }
 }
 
 /** One example's whole spec, by name. */
