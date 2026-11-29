@@ -4,6 +4,15 @@ The major and minor version of `@xgamesfun/solana` are those of the loot program
 0.29); `release.json` pins that program's exact build, its IDL and this client. Changes to the program itself are
 summarised here only where the tools see them.
 
+## 0.29.14 — 2026-11-29 (loot 0.29.0)
+
+Smaller client bundles, hosted MCP hardening, and Cloudflare Workers edge compatibility. Same program, same `idlSha256`.
+
+- **Stripped Rust doc comments from `js/client/idl/loot.js`** (`241 KB → 133 KB`, −108 KB off every published game while keeping `js/client/idl/loot.json` and `idlSha256` byte-identical).
+- **Capped JSON-RPC HTTP batch size** (`MAX_BATCH = 5`) on the hosted MCP endpoint (`js/mcp/http.mjs`) to prevent synchronous CPU exhaustion from oversized batches.
+- **Exported `./client/cluster`** in `package.json` for direct cluster metadata consumption without vendoring.
+- **Edge-runtime compatibility** for hosted MCP and economy modules (`validate.mjs`, `examples.mjs`, `tools.mjs`) so they run natively on Cloudflare Workers (`workerd`) without `node:fs` reads at import time.
+
 ## 0.29.13 — 2026-11-26 (loot 0.29.0)
 
 Fixes from a usability run of 0.29.12 (a new developer's first hour), and shorter, plainer words across the docs and the

@@ -1,5 +1,5 @@
 // Generated bundled data for edge/Workers runtimes without node:fs access (Cloudflare Workers).
-export const BUNDLED_PACKAGE_VERSION = '0.29.13';
+export const BUNDLED_PACKAGE_VERSION = '0.29.14';
 export const BUNDLED_IDEAS_FILE = {
   rated: '0.20.1',
   ratedOn: '2026-10-30',
