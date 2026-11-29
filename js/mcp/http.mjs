@@ -60,7 +60,7 @@ async function bodyText(request, limit) {
  * request with no Origin header, from a server or a desktop app, always may); by default every origin, since the
  * endpoint holds no session, no cookie and nothing private.
  * @param {Request} request
- * @param {{ allowOrigin?: (origin: string) => boolean, maxBodyBytes?: number, ctx?: object }} [options]
+ * @param {{ allowOrigin?: (origin: string) => boolean, maxBodyBytes?: number, maxBatch?: number, ctx?: object }} [options]
  * @returns {Promise<Response>}
  */
 export async function mcpHttp(

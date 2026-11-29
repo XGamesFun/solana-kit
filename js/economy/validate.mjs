@@ -3,9 +3,10 @@
 // required, properties, additionalProperties, propertyNames, anyOf, oneOf, not and local $ref. It reads schema.json
 // from beside it when it is loaded, and changes nothing.
 import { findSecrets } from './secrets.mjs';
-import SCHEMA from './schema.json' with { type: 'json' };
+import _schema from './schema.json' with { type: 'json' };
 
-export { SCHEMA };
+/** @type {Record<string, any>} */
+export const SCHEMA = _schema;
 
 const typeOf = v => (v === null ? 'null' : Array.isArray(v) ? 'array' : Number.isInteger(v) ? 'integer' : typeof v);
 const isType = (v, t) => t === typeOf(v) || (t === 'number' && typeof v === 'number' && Number.isFinite(v));
