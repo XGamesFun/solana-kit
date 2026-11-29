@@ -31,6 +31,7 @@ import { legalFlags } from '../economy/legal.mjs';
 import { MINT_SAYS, POWER_SAYS, powerCounts } from '../economy/mint-words.mjs';
 import { cost, explainCost } from '../economy/cost.mjs';
 import { changedParts, renamesNote } from '../economy/live.mjs';
+import { BUNDLED_PACKAGE_VERSION } from '../economy/examples-data.mjs';
 import { example, examples, ideas, ideasRated, ideasRatedOn, search, partsUsed } from '../economy/examples.mjs';
 import { explainEconomy } from '../economy/explain.mjs';
 import { plural } from '../economy/format.mjs';
@@ -61,7 +62,13 @@ const NO_OPTIONS = Object.freeze(/** @type {Record<string, any>} */ ({}));
 
 export const VERSION = IDL.metadata.version;
 /** This package's exact version: every command the tools hand a person names it, so npx runs this very release. */
-export const PACKAGE_VERSION = JSON.parse(readFileSync(new URL('../../package.json', import.meta.url), 'utf8')).version;
+let _pkgVersion = BUNDLED_PACKAGE_VERSION;
+try {
+  _pkgVersion = JSON.parse(readFileSync(new URL('../../package.json', import.meta.url), 'utf8')).version;
+} catch {
+  // Edge runtimes without filesystem fall back to BUNDLED_PACKAGE_VERSION.
+}
+export const PACKAGE_VERSION = _pkgVersion;
 /** A name xsolana_save writes: parts of letters, digits and . _ - (none starting with - ), split by /: a name the approve command can carry as one word. */
 const SAVE_NAME = /^(?:[A-Za-z0-9._][A-Za-z0-9._-]*\/)*[A-Za-z0-9._][A-Za-z0-9._-]*$/;
 /**

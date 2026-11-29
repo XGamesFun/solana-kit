@@ -2,10 +2,10 @@
 // enum, pattern, minimum, maximum, exclusiveMinimum, minLength, maxLength, minItems, maxItems, uniqueItems, items,
 // required, properties, additionalProperties, propertyNames, anyOf, oneOf, not and local $ref. It reads schema.json
 // from beside it when it is loaded, and changes nothing.
-import { readFileSync } from 'node:fs';
 import { findSecrets } from './secrets.mjs';
+import SCHEMA from './schema.json' with { type: 'json' };
 
-export const SCHEMA = JSON.parse(readFileSync(new URL('./schema.json', import.meta.url), 'utf8'));
+export { SCHEMA };
 
 const typeOf = v => (v === null ? 'null' : Array.isArray(v) ? 'array' : Number.isInteger(v) ? 'integer' : typeof v);
 const isType = (v, t) => t === typeOf(v) || (t === 'number' && typeof v === 'number' && Number.isFinite(v));
