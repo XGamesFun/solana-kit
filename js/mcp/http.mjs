@@ -10,6 +10,8 @@ import { handle } from './server.mjs';
 
 /** The largest request body read: a spec is a few kilobytes; a megabyte is far more than any. */
 export const MAX_BODY_BYTES = 1_000_000;
+/** Maximum JSON-RPC messages accepted in a single HTTP batch request. */
+export const MAX_BATCH = 5;
 
 const CORS = {
   'access-control-allow-origin': '*',
@@ -61,7 +63,10 @@ async function bodyText(request, limit) {
  * @param {{ allowOrigin?: (origin: string) => boolean, maxBodyBytes?: number, ctx?: object }} [options]
  * @returns {Promise<Response>}
  */
-export async function mcpHttp(request, { allowOrigin = () => true, maxBodyBytes = MAX_BODY_BYTES, ctx = {} } = {}) {
+export async function mcpHttp(
+  request,
+  { allowOrigin = () => true, maxBodyBytes = MAX_BODY_BYTES, maxBatch = MAX_BATCH, ctx = {} } = {},
+) {
   const origin = request.headers.get('origin');
   if (origin && !allowOrigin(origin)) return rpcError(-32000, 'This origin may not call this server.', 403);
   if (request.method === 'OPTIONS') return empty(204);
@@ -81,6 +86,7 @@ export async function mcpHttp(request, { allowOrigin = () => true, maxBodyBytes 
       error: { code: -32603, message: e.message },
     }));
   if (Array.isArray(message)) {
+    if (message.length > maxBatch) return rpcError(-32600, `Send at most ${maxBatch} messages in one request.`);
     const replies = (await Promise.all(message.map(answer))).filter(Boolean);
     return replies.length ? json(replies) : empty(202);
   }
