@@ -131,14 +131,14 @@
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
-    "@modelcontextprotocol/sdk": "1.32.2",
-    "ajv": "8.20.0",
-    "eslint": "10.14.0",
-    "globals": "17.13.0",
-    "litesvm": "1.6.1",
-    "playwright-core": "1.64.1",
-    "prettier": "3.9.10",
-    "typescript": "7.0.2"
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "ajv": "8.21.0",
+    "eslint": "10.17.0",
+    "globals": "17.15.1",
+    "litesvm": "1.6.6",
+    "playwright-core": "1.66.1",
+    "prettier": "3.10.3",
+    "typescript": "7.1.2"
   },
   "bin": {
     "xsolana": "bin/xsolana.mjs"
